@@ -533,10 +533,27 @@ footer{color:var(--mut);font-size:13px}
  .top h1{font-size:22px}.top .meta{color:#333}.top .meta b{color:#111}
  .band{padding:10px 0}
  .unit{break-before:page}
+ .unit.pfirst{break-before:auto}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .uhead{padding-top:12px}
+ .sec{margin-top:14px}.sec p,.sec ul{margin:6px 0}.sec h3{font-size:17px}
+ .uhead h2{font-size:26px}.map{margin:8px 0 0}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+ .card{padding:8px 10px}.card p{font-size:12px}.card h4{font-size:13px;margin-bottom:3px}
+ table{font-size:12px;margin:8px 0}th,td{padding:5px 7px}
+ td:first-child,th:first-child{white-space:nowrap}
+ .tip{font-size:12px;padding:7px 10px;margin:8px 0}
+ .flow span{font-size:12px;padding:5px 8px}
+ .quiz{margin-top:16px;padding:10px 14px}.q{padding:8px 0}.q ol{margin:3px 0}
+ pre{font-size:11.5px;padding:7px 10px;margin:6px 0}
+ .fig{padding:6px}.fig svg{max-width:420px}
+ footer{padding:6px 0}
  body.p-one .unit:not(.cur){display:none!important}
  body.p-all .unit{display:block!important}
  .card,.tip,.fig,pre,th{background:#fff!important}
- .sec,.q,table,.card,pre,.fig{break-inside:avoid}
+ .sec{break-inside:auto}
+ .q,.card,pre,.fig,.tip,.flow,tr{break-inside:avoid}
+ .sec h3,.quiz>h3{break-after:avoid}
  details.ans summary{display:none}
  body:not(.p-ans) details.ans{display:none}
  body.p-ans details.ans>div{display:block;border:1px solid #bbb}
@@ -574,6 +591,9 @@ function prep(mode){
  const all=mode==='all'||(cur&&cur.dataset.u==='all');
  document.body.classList.add(all?'p-all':'p-one');
  document.body.classList.toggle('p-ans',ans.checked);
+ units.forEach(u=>u.classList.remove('pfirst'));
+ const first=all?units[0]:units.find(u=>u.classList.contains('cur'))||units[0];
+ first.classList.add('pfirst');
 }
 window.addEventListener('beforeprint',()=>{if(!document.body.classList.contains('p-all'))prep('one')});
 window.addEventListener('afterprint',()=>document.body.classList.remove('p-one','p-all'));
